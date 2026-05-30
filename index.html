@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Maaf Bulann 💗</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #ffb6c1, #ff69b4, #ff1493);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* CARD */
+.card {
+  text-align: center;
+  padding: 30px;
+  border-radius: 25px;
+  background: rgba(255,255,255,0.2);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 0 30px rgba(255,255,255,0.4);
+  animation: pop 1s ease;
+  z-index: 10;
+}
+
+@keyframes pop {
+  from {transform: scale(0); opacity: 0;}
+  to {transform: scale(1); opacity: 1;}
+}
+
+h1 {
+  color: white;
+  font-size: 40px;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from {text-shadow: 0 0 10px white;}
+  to {text-shadow: 0 0 25px #fff, 0 0 40px #ff69b4;}
+}
+
+p {
+  color: white;
+  font-size: 18px;
+}
+
+/* BUTTON */
+button {
+  margin-top: 10px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: bold;
+  background: white;
+  color: #ff1493;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.1);
+}
+
+/* HEART */
+.heart {
+  position: absolute;
+  color: #ff2d95;
+  font-size: 20px;
+  animation: fall 5s linear infinite;
+}
+
+@keyframes fall {
+  0% {transform: translateY(-10vh) scale(0.5); opacity: 1;}
+  100% {transform: translateY(110vh) scale(1.5); opacity: 0;}
+}
+
+/* SPARKLE */
+.sparkle {
+  position: absolute;
+  color: white;
+  animation: twinkle 2s infinite;
+}
+
+@keyframes twinkle {
+  0%,100% {opacity: 0.2;}
+  50% {opacity: 1;}
+}
+
+/* floating glow */
+.glow {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 0 20px white;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  from {transform: translateY(100vh);}
+  to {transform: translateY(-10vh);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+  <source src="ssstik.io_1780138380446.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+  <h1>Maaf ya Bulann 💗</h1>
+
+  <p>
+    Aku sadar aku salah...<br>
+    Aku minta maaf banget 😔💔<br>
+    Tolong maafin aku ya
+  </p>
+
+  <button onclick="playMusic()">Nyalakan Musik 🎶</button>
+  <button onclick="reply()">Aku janji berubah 💕</button>
+
+  <p id="msg" style="margin-top:15px;"></p>
+
+  <p style="margin-top:15px; font-size:14px;">
+    #paridloveyouuu 💗
+  </p>
+</div>
+
+<script>
+const music = document.getElementById("music");
+
+/* musik */
+function playMusic(){
+  music.play();
+}
+
+/* respon */
+function reply(){
+  document.getElementById("msg").innerHTML =
+  "Terima kasih Bulann... kamu sangat berarti 💖🥺";
+}
+
+/* HEART */
+function createHeart(){
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "💗";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 25 + 10 + "px";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),5000);
+}
+
+/* SPARKLE */
+function createSparkle(){
+  const s = document.createElement("div");
+  s.classList.add("sparkle");
+  s.innerHTML = "✨";
+  s.style.left = Math.random() * 100 + "vw";
+  s.style.top = Math.random() * 100 + "vh";
+  s.style.fontSize = Math.random() * 20 + 10 + "px";
+  document.body.appendChild(s);
+  setTimeout(()=>s.remove(),3000);
+}
+
+/* glow particles */
+function createGlow(){
+  const g = document.createElement("div");
+  g.classList.add("glow");
+  g.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(g);
+  setTimeout(()=>g.remove(),6000);
+}
+
+setInterval(createHeart, 200);
+setInterval(createSparkle, 300);
+setInterval(createGlow, 400);
+</script>
+
+</body>
+</html>
